@@ -1,0 +1,19 @@
+basePath: /api/v1
+host: localhost:8080
+info:
+  contact:
+    email: dev@your-company
+    name: Dev Team
+  description: Production-grade grocery backend for CityExpress.
+  license:
+    name: MIT
+  termsOfService: https://your-company/terms
+  title: CityExpress API
+  version: "1.0"
+paths: {}
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

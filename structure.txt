@@ -1,0 +1,95 @@
+your-project/
+├── cmd/                          # Application entry points
+│   ├── api/                      # Main REST API gateway
+│   │   └── main.go               # -> builds to /api
+│   ├── worker/                   # Background worker service
+│   │   └── main.go               # -> builds to /worker
+│   └── admin/                    # (Optional) Separate admin API
+│       └── main.go
+│
+├── internal/                     # Private application code (not importable)
+│   ├── auth/                     # Auth service module
+│   │   ├── handler.go            # HTTP handlers (Gin/Echo layers)
+│   │   ├── service.go            # Business logic (use cases)
+│   │   ├── repository.go         # Interface for data access
+│   │   ├── model.go              # Domain models (User, Token)
+│   │   └── middleware/           # Auth-specific middleware (JWT)
+│   │       └── authz.go
+│   │
+│   ├── order/                    # Order service module
+│   │   ├── handler.go
+│   │   ├── service.go
+│   │   ├── repository.go
+│   │   ├── model.go              # Order, OrderItem, OrderStatus
+│   │   └── processor.go          # (For Stage C: Event handler logic)
+│   │
+│   ├── product/                  # Product/Catalog service module
+│   │   ├── handler.go
+│   │   ├── service.go
+│   │   ├── repository.go
+│   │   └── model.go              # Product, Merchant
+│   │
+│   ├── cart/                     # Cart service module
+│   │   └── ...                   # (same structure)
+│   │
+│   ├── lib/                      # Shared internal utilities
+│   │   ├── auth/                 # e.g., JWT token parsing logic
+│   │   ├── errors/               # Centralized error types & handling
+│   │   └── validator/            # Custom validation functions
+│   │
+│   └── database/                 # Database layer (shared)
+│       ├── postgres.go           # Database connection setup
+│       └── migrations/           # Database migration files
+│           ├── 001_init.up.sql
+│           └── 001_init.down.sql
+│
+├── pkg/                          # Public, importable code (use sparingly)
+│   ├── api/                      # Generated API client code (if you were a lib)
+│   ├── event/                    # Event schemas (e.g., OrderCreated)
+│   │   └── order_created.go
+│   └── idempotency/              # Shared idempotency key logic
+│
+├── deployments/                  # Infrastructure as Code
+│   ├── docker-compose.yml        # For local development
+│   ├── Dockerfile.api
+│   ├── Dockerfile.worker
+│   ├── k8s/                      # Kubernetes manifests
+│   │   ├── base/
+│   │   └── overlays/
+│   │       ├── dev/
+│   │       └── prod/
+│   └── terraform/                # Terraform modules for cloud infra
+│       └── modules/
+│           ├── postgres/
+│           └── k8s/
+│
+├── scripts/                      # Utility scripts
+│   ├── migrate-db.sh
+│   ├── seed-db.sh
+│   └── run-tests.sh
+│
+├── test/                         # Integration/End-to-end tests
+│   ├── integration/
+│   │   └── order_test.go
+│   └── testcontainers/           # Setup for testcontainers-go
+│       └── setup.go
+│
+├── web/                          # (If you have a frontend later)
+│   └── ...
+│
+├── docs/
+│   ├── ARCHITECTURE.md           # High-level design docs
+│   ├── ADRs/                     # Architecture Decision Records
+│   │   └── 001-choice-of-db.md
+│   └── api/
+│       └── swagger.yaml          # OpenAPI spec (can be generated)
+│
+├── .github/                      # CI/CD workflows
+│   └── workflows/
+│       ├── ci.yml
+│       └── cd.yml
+│
+├── go.mod
+├── go.sum
+├── Makefile                      # For common dev tasks
+└── README.md
