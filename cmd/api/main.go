@@ -29,8 +29,8 @@ func main() {
 	fmt.Println("database connected successfully")
 
 	r := gin.Default()
-	api := r.Group("/api/v1")
-	r.POST("/signup", HandleSignup)
+	// api := r.Group("/api/v1")
+	r.POST("/signup")
 	// r.GET("/api/docs/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	r.Run(":8080")
 

@@ -1,0 +1,7 @@
+version: "1"
+packages:
+  - name: "db"
+    path: "internal/database/db"
+    engine: "postgresql"
+    schema: "internal/database/migrations"
+    queries: "internal/database/queries"
